@@ -87,6 +87,7 @@ main{padding-top:var(--header-h)}
 .ex-line{margin:0 0 32px}
 .ex-line .venue{color:var(--graphite)}
 .ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ex-credit{margin:14px 0 0;font-size:12px;color:var(--graphite)}
 .ex-grid .frame{aspect-ratio:1.6}
 .ex-grid .frame img{object-fit:cover}
 .ex-poster{width:min(320px,100%);aspect-ratio:auto;margin:0 0 16px}
@@ -294,15 +295,15 @@ main{padding-top:var(--header-h)}
       const items = (x.poster ? [{ src: x.poster, poster: true }] : []).concat(x.photos || []);
       VIEW['x' + i] = items.map(p => ({
         src: url(p.src),
-        ko: p.poster ? `${tko(x)} 포스터` : `${tko(x)} 전시 전경, ${place(x, 'ko')}`,
-        en: p.poster ? `${ten(x)}, poster` : `Installation view, ${ten(x)}, ${place(x, 'en')}`
+        ko: p.poster ? `${tko(x)} 포스터` : `${tko(x)} 전시 전경, ${place(x, 'ko')}${x.credit ? `, 사진 ${esc(x.credit)}` : ''}`,
+        en: p.poster ? `${ten(x)}, poster` : `Installation view, ${ten(x)}, ${place(x, 'en')}${x.credit ? `. Photo: ${esc(x.credit)}` : ''}`
       }));
       const off = x.poster ? 1 : 0;
       const poster = x.poster ? `<button class="frame ex-poster" type="button" data-set="x${i}" data-img="0">${img(x.poster, `${x.title_ko || ''} 포스터`)}</button>` : '';
       const grid = (x.photos || []).map((p, j) => `<button class="frame" type="button" data-set="x${i}" data-img="${j + off}">${img(p.src, `${x.title_ko || ''} 전시 전경 ${j + 1}`)}</button>`).join('');
       return `<div class="exhibit" data-ex="${i}" hidden><a class="ex-back" href="#exhibition">${'← Exhibitions'}</a>`
         + `<p class="ex-line">${bi(`${tko(x)} <span class="venue">${place(x, 'ko')}</span>`, `${ten(x)} <span class="venue">${place(x, 'en')}</span>`)}</p>`
-        + `<div class="ex-head${x.poster ? '' : ' no-poster'}">${poster}<div class="ex-intro">${intro(x)}</div></div><div class="ex-grid">${grid}</div></div>`;
+        + `<div class="ex-head${x.poster ? '' : ' no-poster'}">${poster}<div class="ex-intro">${intro(x)}</div></div><div class="ex-grid">${grid}</div>${x.credit && grid ? `<p class="ex-credit">${bi(`사진 ${esc(x.credit)}`, `Photos: ${esc(x.credit)}`)}</p>` : ''}</div>`;
     }).join('');
     $('exhibitions').innerHTML = `<div class="ex-list">${list}</div>${details}`;
     showExhibition();

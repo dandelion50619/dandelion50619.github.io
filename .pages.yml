@@ -119,6 +119,10 @@ content:
         label: 서문 전문 (영문)
         type: text
         description: 비워 두면 영어 화면에도 한국어 글이 보여요.
+      - name: credit
+        label: 사진 찍은 사람
+        type: string
+        description: 전경 사진 아래와 크게 볼 때 '사진 ○○○'으로 보여요. 없으면 비워 두세요.
       - name: photos
         label: 전시 전경 사진
         type: object
