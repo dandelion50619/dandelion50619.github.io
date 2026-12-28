@@ -11,58 +11,135 @@
     "lead_en": "",
     "intro_ko": "",
     "intro_en": "",
-    "credit": "김승지",
+    "credit": "",
     "photos": [
       {
-        "src": "/media/exhibitions/vanitas-view-01.jpg"
+        "src": "/media/exhibitions/vanitas-view-01.jpg",
+        "credit": "민들레"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-02.jpg"
+        "src": "/media/exhibitions/vanitas-view-02.jpg",
+        "credit": "김승지"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-03.jpg"
+        "src": "/media/exhibitions/vanitas-view-03.jpg",
+        "credit": "김승지"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-04.jpg"
+        "src": "/media/exhibitions/vanitas-view-04.jpg",
+        "credit": "김승지"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-05.jpg"
+        "src": "/media/exhibitions/vanitas-view-05.jpg",
+        "credit": "민들레"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-06.jpg"
+        "src": "/media/exhibitions/vanitas-view-06.jpg",
+        "credit": "김승지"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-07.jpg"
+        "src": "/media/exhibitions/vanitas-view-07.jpg",
+        "credit": "김승지"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-08.jpg"
+        "src": "/media/exhibitions/vanitas-view-08.jpg",
+        "credit": "김승지"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-09.jpg"
+        "src": "/media/exhibitions/vanitas-view-09.jpg",
+        "credit": "김승지"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-10.jpg"
+        "src": "/media/exhibitions/vanitas-view-10.jpg",
+        "credit": "김승지"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-11.jpg"
+        "src": "/media/exhibitions/vanitas-view-11.jpg",
+        "credit": "민들레"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-12.jpg"
+        "src": "/media/exhibitions/vanitas-view-12.jpg",
+        "credit": "김승지"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-13.jpg"
+        "src": "/media/exhibitions/vanitas-view-13.jpg",
+        "credit": "김승지"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-14.jpg"
+        "src": "/media/exhibitions/vanitas-view-14.jpg",
+        "credit": "김승지"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-15.jpg"
+        "src": "/media/exhibitions/vanitas-view-15.jpg",
+        "credit": "민들레"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-16.jpg"
+        "src": "/media/exhibitions/vanitas-view-16.jpg",
+        "credit": "민들레"
       },
       {
-        "src": "/media/exhibitions/vanitas-view-17.jpg"
+        "src": "/media/exhibitions/vanitas-view-17.jpg",
+        "credit": "민들레"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-18.jpg",
+        "credit": "김승지"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-19.jpg",
+        "credit": "김승지"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-20.jpg",
+        "credit": "김승지"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-21.jpg",
+        "credit": "민들레"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-22.jpg",
+        "credit": "민들레"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-23.jpg",
+        "credit": "민들레"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-24.jpg",
+        "credit": "김승지"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-25.jpg",
+        "credit": "김승지"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-26.jpg",
+        "credit": "김승지"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-27.jpg",
+        "credit": "민들레"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-28.jpg",
+        "credit": "민들레"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-29.jpg",
+        "credit": "민들레"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-30.jpg",
+        "credit": "민들레"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-31.jpg",
+        "credit": "민들레"
+      },
+      {
+        "src": "/media/exhibitions/vanitas-view-32.jpg",
+        "credit": "민들레"
       }
     ]
   },

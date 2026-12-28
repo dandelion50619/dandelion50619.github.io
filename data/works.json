@@ -1,5 +1,39 @@
 [
   {
+    "title_ko": "환상이란 건 사실..",
+    "title_en": "The Truth About Illusion Is..",
+    "year": "2026",
+    "medium_ko": "혼합재료",
+    "medium_en": "Mixed media",
+    "size_ko": "15 × 15 cm",
+    "size_en": "15 × 15 cm",
+    "photos": [
+      {
+        "src": "/media/works/truth-about-illusion-1.jpg",
+        "detail": false
+      },
+      {
+        "src": "/media/works/truth-about-illusion-2.jpg",
+        "detail": false
+      }
+    ]
+  },
+  {
+    "title_ko": "비로소",
+    "title_en": "At Last",
+    "year": "2026",
+    "medium_ko": "비누와 물",
+    "medium_en": "Soap and water",
+    "size_ko": "17 × 12 cm",
+    "size_en": "17 × 12 cm",
+    "photos": [
+      {
+        "src": "/media/works/at-last-1.jpg",
+        "detail": false
+      }
+    ]
+  },
+  {
     "title_ko": "마른익사",
     "title_en": "Dry Drowning",
     "year": "2026",

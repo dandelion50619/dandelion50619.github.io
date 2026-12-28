@@ -273,6 +273,8 @@ main{padding-top:var(--header-h)}
       const v = lang === 'ko' ? x.venue_ko : (x.venue_en || x.venue_ko);
       return [esc(v), esc(x.dates || x.year)].filter(Boolean).join(', ');
     };
+    // photographers of the installation views: each photo's own credit, else the exhibition's
+    const credits = x => [...new Set((x.photos || []).map(p => p.credit || x.credit).filter(Boolean))].join(', ');
     const tko = x => `《${esc(x.title_ko)}》`, ten = x => `<i>${esc(x.title_en || x.title_ko)}</i>`;
     // exhibition text (서문); the English view falls back to Korean when there is no translation
     // 서문: the short text (lead) first; the long text opens on demand for those who want more
@@ -295,15 +297,15 @@ main{padding-top:var(--header-h)}
       const items = (x.poster ? [{ src: x.poster, poster: true }] : []).concat(x.photos || []);
       VIEW['x' + i] = items.map(p => ({
         src: url(p.src),
-        ko: p.poster ? `${tko(x)} 포스터` : `${tko(x)} 전시 전경, ${place(x, 'ko')}${x.credit ? `, 사진 ${esc(x.credit)}` : ''}`,
-        en: p.poster ? `${ten(x)}, poster` : `Installation view, ${ten(x)}, ${place(x, 'en')}${x.credit ? `. Photo: ${esc(x.credit)}` : ''}`
+        ko: p.poster ? `${tko(x)} 포스터` : `${tko(x)} 전시 전경, ${place(x, 'ko')}${(p.credit || x.credit) ? `, 사진 ${esc(p.credit || x.credit)}` : ''}`,
+        en: p.poster ? `${ten(x)}, poster` : `Installation view, ${ten(x)}, ${place(x, 'en')}${(p.credit || x.credit) ? `. Photo: ${esc(p.credit || x.credit)}` : ''}`
       }));
       const off = x.poster ? 1 : 0;
       const poster = x.poster ? `<button class="frame ex-poster" type="button" data-set="x${i}" data-img="0">${img(x.poster, `${x.title_ko || ''} 포스터`)}</button>` : '';
       const grid = (x.photos || []).map((p, j) => `<button class="frame" type="button" data-set="x${i}" data-img="${j + off}">${img(p.src, `${x.title_ko || ''} 전시 전경 ${j + 1}`)}</button>`).join('');
       return `<div class="exhibit" data-ex="${i}" hidden><a class="ex-back" href="#exhibition">${'← Exhibitions'}</a>`
         + `<p class="ex-line">${bi(`${tko(x)} <span class="venue">${place(x, 'ko')}</span>`, `${ten(x)} <span class="venue">${place(x, 'en')}</span>`)}</p>`
-        + `<div class="ex-head${x.poster ? '' : ' no-poster'}">${poster}<div class="ex-intro">${intro(x)}</div></div><div class="ex-grid">${grid}</div>${x.credit && grid ? `<p class="ex-credit">${bi(`사진 ${esc(x.credit)}`, `Photos: ${esc(x.credit)}`)}</p>` : ''}</div>`;
+        + `<div class="ex-head${x.poster ? '' : ' no-poster'}">${poster}<div class="ex-intro">${intro(x)}</div></div><div class="ex-grid">${grid}</div>${credits(x) ? `<p class="ex-credit">${bi(`사진 ${esc(credits(x))}`, `Photos: ${esc(credits(x))}`)}</p>` : ''}</div>`;
     }).join('');
     $('exhibitions').innerHTML = `<div class="ex-list">${list}</div>${details}`;
     showExhibition();
