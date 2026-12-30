@@ -25,10 +25,6 @@ content:
       - name: year
         label: 연도
         type: string
-      - name: play
-        label: 첫 화면 민들레 홀씨
-        type: boolean
-        description: 켜면 첫 화면에 민들레 홀씨가 생겨요. 쓸거나 누르면 홀씨가 날아가고, 날아가는 홀씨를 누르면 작업이 열려요.
 
   - name: works
     label: 작업
