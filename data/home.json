@@ -2,5 +2,56 @@
   "image": "",
   "title_ko": "",
   "title_en": "",
-  "year": ""
+  "year": "",
+  "play": false,
+  "pieces": [
+    {
+      "image": "/media/home/pieces/dry-drowning-1.jpg",
+      "work": "마른익사"
+    },
+    {
+      "image": "/media/home/pieces/dry-drowning-2.jpg",
+      "work": "마른익사"
+    },
+    {
+      "image": "/media/home/pieces/dry-drowning-3.jpg",
+      "work": "마른익사"
+    },
+    {
+      "image": "/media/home/pieces/dry-drowning-4.jpg",
+      "work": "마른익사"
+    },
+    {
+      "image": "/media/home/pieces/dry-drowning-5.jpg",
+      "work": "마른익사"
+    },
+    {
+      "image": "/media/home/pieces/dry-drowning-6.jpg",
+      "work": "마른익사"
+    },
+    {
+      "image": "/media/home/pieces/borrowed-teeth.jpg",
+      "work": "작은위협"
+    },
+    {
+      "image": "/media/home/pieces/pufferfish.jpg",
+      "work": "복어"
+    },
+    {
+      "image": "/media/home/pieces/melt-to-self-1.jpg",
+      "work": "Melt to self"
+    },
+    {
+      "image": "/media/home/pieces/words-co2.jpg",
+      "work": "말은 마치 이산화탄소같아"
+    },
+    {
+      "image": "/media/home/pieces/untitled.jpg",
+      "work": "무제"
+    },
+    {
+      "image": "/media/home/pieces/melt-to-self-3.jpg",
+      "work": "Melt to self 3"
+    }
+  ]
 }
