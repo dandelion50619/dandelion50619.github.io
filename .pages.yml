@@ -26,22 +26,9 @@ content:
         label: 연도
         type: string
       - name: play
-        label: 첫 화면에 작품 조각 띄우기
+        label: 첫 화면 민들레 홀씨
         type: boolean
-        description: 켜면 첫 화면에 작품 조각들이 흩어져 있고, 방문자가 끌어서 옮길 수 있어요.
-      - name: pieces
-        label: 작품 조각
-        description: 벽이 안 보이게 작품만 잘라낸 사진이 좋아요. 누르면 연결된 작업이 크게 열려요.
-        type: object
-        list: true
-        fields:
-          - name: image
-            label: 사진
-            type: image
-          - name: work
-            label: 연결할 작업 제목
-            type: string
-            description: Works에 적힌 제목과 똑같이 적어 주세요.
+        description: 켜면 첫 화면에 민들레 홀씨가 생겨요. 쓸거나 누르면 홀씨가 날아가고, 날아가는 홀씨를 누르면 작업이 열려요.
 
   - name: works
     label: 작업

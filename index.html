@@ -59,15 +59,14 @@ i{font-style:italic}
 .cover-work img{display:block;width:auto;height:auto;max-width:min(100%,1200px);max-height:calc(100svh - 280px);object-fit:contain}
 .cover-work figcaption{margin-top:10px;font-size:12px;line-height:1.5;color:var(--graphite);text-align:center}
 .cover.has-work .cover-title{font-size:clamp(20px,2.2vw,32px)}
-/* works pieces on the cover that visitors can drag around (data/home.json: pieces, play) */
-.pieces{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.piece{position:absolute;left:0;top:0;margin:0;padding:0;border:0;background:var(--wall);pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
-  box-shadow:0 6px 16px rgba(23,15,21,.22),0 1px 3px rgba(23,15,21,.18);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;will-change:transform}
-.piece img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
-.piece.drag{cursor:grabbing;transition:box-shadow .2s;box-shadow:0 22px 40px rgba(23,15,21,.28),0 4px 10px rgba(23,15,21,.18)}
-.piece:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.pieces-hint{position:absolute;left:0;right:0;bottom:clamp(18px,4vh,36px);margin:0;text-align:center;font-size:12px;color:var(--graphite);transition:opacity .8s;pointer-events:none}
-.pieces-hint.off{opacity:0}
+/* dandelion seed head on the cover: the works are its seeds (data/home.json: play) */
+.cover.seeds{touch-action:none}
+.cover.seeds a{top:auto;bottom:clamp(64px,16vh,150px);transform:translateX(-50%)}
+#seeds{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.seed-tip{position:absolute;left:0;top:0;margin:0;font-size:12px;line-height:1.4;color:var(--ink);white-space:nowrap;pointer-events:none;transform:translate(-50%,-160%);opacity:0;transition:opacity .2s}
+.seed-tip.on{opacity:1}
+.seeds-hint{position:absolute;left:0;right:0;bottom:clamp(18px,4vh,36px);margin:0;text-align:center;font-size:12px;color:var(--graphite);transition:opacity .8s;pointer-events:none}
+.seeds-hint.off{opacity:0}
 main{padding-top:var(--header-h)}
 .top .wrap{display:flex;align-items:center;gap:28px;min-height:var(--header-h);font-size:13px}
 .brand{font-weight:500;letter-spacing:.02em}
@@ -509,110 +508,165 @@ main{padding-top:var(--header-h)}
     if (fine) root.classList.add('fx-on');
   })();
 
-  /* ---------- cover pieces: small works scattered on the cover, free to drag ---------- */
-  function setupPieces(h){
+  /* ---------- cover: a dandelion seed head. I am the flower, the works are the seeds ----------
+     Sweep across it (mouse or finger) or tap it and the seeds fly off on the wind.
+     Each seed carries one of the works: tap a flying seed to open that work.
+     Seeds grow back after a while. On with data/home.json "play", or ?play in the address. */
+  function setupSeeds(h){
     const forced = /[?&]play\b/.test(location.search);
-    if (!(h.play || forced) || !Array.isArray(h.pieces) || !h.pieces.length) return;
+    if (!(h && h.play) && !forced) return;
     const cover = $('top'), title = cover.querySelector('a');
-    if (cover.hidden){   // opened on another page: lay the pieces out when the cover is first shown
-      const later = () => { if (!cover.hidden){ removeEventListener('hashchange', later); setupPieces(h); } };
+    if (cover.hidden){
+      const later = () => { if (!cover.hidden){ removeEventListener('hashchange', later); setupSeeds(h); } };
       addEventListener('hashchange', later); return;
     }
-    const layer = document.createElement('div'); layer.className = 'pieces';
-    const hint = document.createElement('p'); hint.className = 'pieces-hint';
-    hint.innerHTML = bi('작품을 끌어서 옮겨 보세요', 'Drag the works around');
-    cover.append(layer, hint);
-    const small = innerWidth < 700;
-    const list = h.pieces.filter(p => p && p.image).map(p => ({ ...p, r: Math.random() })).sort((a, b) => a.r - b.r).slice(0, small ? 8 : 12);
-    let Z = 1, hinted = false;
-    const placed = [];
-    const rect = () => cover.getBoundingClientRect();
-    function spot(w, hgt){
-      const R = rect(), T = title.getBoundingClientRect();
-      const keep = { l: T.left - R.left - 28, t: T.top - R.top - 28, r: T.right - R.left + 28, b: T.bottom - R.top + 28 };
-      const head = document.querySelector('header.top'), top = (head ? head.offsetHeight : 70) + 14, side = small ? 8 : 40, bottom = small ? 50 : 60;
-      let best = null, bestScore = Infinity;
-      for (let k = 0; k < 60; k++){
-        const x = side + Math.random() * Math.max(1, R.width - side * 2 - w);
-        const y = top + Math.random() * Math.max(1, R.height - top - bottom - hgt);
-        const hitsTitle = !(x + w < keep.l || x > keep.r || y + hgt < keep.t || y > keep.b);
-        let score = hitsTitle ? 1e9 : 0;
-        for (const q of placed){
-          const ox = Math.max(0, Math.min(x + w, q.x + q.w) - Math.max(x, q.x));
-          const oy = Math.max(0, Math.min(y + hgt, q.y + q.h) - Math.max(y, q.y));
-          score += ox * oy;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cover.classList.add('seeds');
+    const cv = document.createElement('canvas'); cv.id = 'seeds'; cv.setAttribute('aria-hidden', 'true');
+    const tip = document.createElement('p'); tip.className = 'seed-tip';
+    const hint = document.createElement('p'); hint.className = 'seeds-hint';
+    hint.innerHTML = bi('홀씨를 날려 보세요', 'Let the seeds fly');
+    cover.prepend(cv); cover.append(tip, hint);
+    const ctx = cv.getContext('2d');
+    const INK = getComputedStyle(root).getPropertyValue('--ink').trim() || '#170F15';
+    let W = 0, H = 0, dpr = 1, C = { x: 0, y: 0 }, R = 100, stemEnd = 0;
+    const N = 72, GOLD = Math.PI * (3 - Math.sqrt(5));
+    const head = [];           // seeds still on the flower
+    const fly = [];            // seeds in the air
+    let k = 0;
+    for (let i = 0; i < N; i++){
+      const z = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - z * z), a = i * GOLD;
+      head.push({ i, z, r, a: a + (Math.random() - 0.5) * 0.25, len: 0.92 + Math.random() * 0.12, g: 1, on: true, w: k++ });
+    }
+    head.sort((p, q) => p.z - q.z);   // back seeds first
+    function size(){
+      const b = cover.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+      W = b.width; H = b.height; cv.width = W * dpr; cv.height = H * dpr;
+      const hd = document.querySelector('header.top'), top = (hd ? hd.offsetHeight : 70);
+      const T = title.getBoundingClientRect();
+      R = Math.max(64, Math.min(150, Math.min(W * (W < 700 ? 0.3 : 0.2), (T.top - b.top - top) * 0.36)));
+      C = { x: W / 2, y: top + (T.top - b.top - top) * 0.48 };
+      stemEnd = Math.min(C.y + R * 2.1, T.top - b.top - 30);
+    }
+    size(); addEventListener('resize', size);
+    // one seed: achene at (x, y), beak and pappus pointing along angle ang
+    function seed(x, y, ang, L, alpha, open){
+      const ux = Math.cos(ang), uy = Math.sin(ang);
+      ctx.globalAlpha = alpha; ctx.strokeStyle = INK; ctx.fillStyle = INK;
+      ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + ux * 6, y + uy * 6); ctx.stroke();
+      const tx = x + ux * L, ty = y + uy * L;
+      ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(x + ux * 6, y + uy * 6); ctx.lineTo(tx, ty); ctx.stroke();
+      const P = L * 0.62, spread = open * 1.25;
+      ctx.lineWidth = 0.55; ctx.beginPath();
+      for (let j = 0; j < 13; j++){
+        const b = ang + (j / 12 - 0.5) * 2 * spread, bx = Math.cos(b), by = Math.sin(b);
+        ctx.moveTo(tx, ty);
+        ctx.quadraticCurveTo(tx + bx * P * 0.55 + ux * P * 0.12, ty + by * P * 0.55 + uy * P * 0.12, tx + bx * P, ty + by * P);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    let t0 = performance.now(), last = t0, idle = 0, hinted = false;
+    const wind = { x: 0.35, y: -0.05 };
+    function release(s, vx, vy){
+      s.on = false;
+      const L = R * 0.62 * s.len * s.r, ang = s.a;
+      const bx = C.x + Math.cos(ang) * 7, by = C.y + Math.sin(ang) * 7;
+      fly.push({ x: bx + Math.cos(ang) * L * 0.4, y: by + Math.sin(ang) * L * 0.4, vx: vx + (Math.random() - 0.5) * 1.4, vy: vy + (Math.random() - 0.5) * 1.2, ang, L: R * 0.44, w: s.w, ph: Math.random() * 6.3, open: 0.7 });
+      if (!hinted){ hinted = true; hint.classList.add('off'); }
+    }
+    function frame(now){
+      const dt = Math.min(50, now - last) / 16.7; last = now;
+      if (!cover.hidden){
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+        const tt = (now - t0) / 1000, breathe = still ? 0 : Math.sin(tt * 1.3) * 0.012;
+        // stem stub and receptacle
+        ctx.strokeStyle = INK; ctx.globalAlpha = 0.9; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(C.x, C.y + 6); ctx.quadraticCurveTo(C.x + R * 0.08, (C.y + stemEnd) / 2 + R * 0.2, C.x - R * 0.04, stemEnd); ctx.stroke();
+        ctx.globalAlpha = 1; ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(C.x, C.y, 5, 0, 7); ctx.fill();
+        for (const s of head){
+          if (!s.on) continue;
+          if (s.g < 1) s.g = Math.min(1, s.g + 0.02 * dt);
+          const L = R * 0.62 * s.len * s.r * (0.25 + 0.75 * s.g) * (1 + breathe), a = s.a + breathe * 2;
+          const alpha = (0.35 + 0.55 * (s.z + 1) / 2) * s.g;
+          seed(C.x + Math.cos(a) * 6, C.y + Math.sin(a) * 6, a, L, alpha, 0.55 + 0.45 * s.r);
         }
-        if (score < bestScore){ bestScore = score; best = { x, y }; }
-        if (score === 0) break;
+        const wx = wind.x + Math.sin(tt * 0.35) * 0.18;
+        for (let i = fly.length - 1; i >= 0; i--){
+          const f = fly[i];
+          f.vx += (wx - f.vx) * 0.012 * dt + Math.sin(tt * 1.7 + f.ph) * 0.012 * dt;
+          f.vy += (wind.y + 0.12 - f.vy) * 0.01 * dt;
+          f.x += f.vx * dt; f.y += f.vy * dt;
+          f.open = Math.min(1, f.open + 0.01 * dt);
+          const target = -Math.PI / 2 + Math.max(-0.5, Math.min(0.5, f.vx * 0.25));
+          f.ang += (target - f.ang) * 0.06 * dt;
+          seed(f.x, f.y, f.ang, f.L, 0.9, f.open * 0.85);
+          if (f.x < -80 || f.x > W + 80 || f.y < -120 || f.y > H + 80) fly.splice(i, 1);
+        }
+        idle += dt;
+        if (idle > 300 && head.some(s => !s.on) && Math.random() < 0.08 * dt){
+          const s = head.find(s => !s.on); s.on = true; s.g = 0;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    // wind from the pointer
+    let px = null, py = null, pt = 0;
+    const local = e => { const b = cover.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+    function near(p){
+      let best = null, d = 28;
+      for (const f of fly){
+        const tx = f.x + Math.cos(f.ang) * f.L, ty = f.y + Math.sin(f.ang) * f.L;
+        const dd = Math.min(Math.hypot(p.x - tx, p.y - ty), Math.hypot(p.x - (f.x + tx) / 2, p.y - (f.y + ty) / 2));
+        if (dd < d){ d = dd; best = f; }
       }
       return best;
     }
-    const setT = (el, s) => { el.style.transform = `translate(${s.x}px,${s.y}px) rotate(${s.rot}deg) scale(${s.scale})`; };
-    list.forEach(p => {
-      const el = document.createElement('button');
-      el.type = 'button'; el.className = 'piece';
-      el.setAttribute('aria-label', `${p.work || ''} — 끌어서 옮기기, 눌러서 보기`);
-      const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
-      img.onload = () => {
-        const base = small ? 62 + Math.random() * 44 : 104 + Math.random() * 86;
-        const ar = img.naturalWidth / img.naturalHeight;
-        const w = ar >= 1 ? base : base * ar, hh = ar >= 1 ? base / ar : base;
-        el.style.width = w + 'px'; el.style.height = hh + 'px';
-        const at = spot(w, hh) || { x: 20, y: 90 };
-        const s = { x: at.x, y: at.y, rot: (Math.random() * 2 - 1) * 9, base: 0, scale: 1 };
-        s.base = s.rot; placed.push({ x: at.x, y: at.y, w, h: hh });
-        el.style.zIndex = ++Z; setT(el, s); layer.appendChild(el);
-        drag(el, s, p);
-      };
-      img.src = url(p.image);
-      el.appendChild(img);
+    function workOf(f){ return WORKS.length ? WORKS[f.w % WORKS.length] : null; }
+    cover.addEventListener('pointermove', e => {
+      const p = local(e), now = performance.now();
+      if (px !== null){
+        const dtm = Math.max(8, now - pt), vx = (p.x - px) / dtm * 16.7, vy = (p.y - py) / dtm * 16.7, sp = Math.hypot(vx, vy);
+        if (sp > 3){
+          idle = 0;
+          for (const s of head){
+            if (!s.on) continue;
+            const L = R * 0.62 * s.len * s.r, tx = C.x + Math.cos(s.a) * L, ty = C.y + Math.sin(s.a) * L;
+            if (Math.hypot(p.x - tx, p.y - ty) < 18 + sp * 2.2 && Math.random() < 0.55)
+              release(s, vx * 0.22 + Math.cos(s.a) * 0.8, vy * 0.22 + Math.sin(s.a) * 0.8 - 0.5);
+          }
+          for (const f of fly){ if (Math.hypot(p.x - f.x, p.y - f.y) < 60){ f.vx += vx * 0.04; f.vy += vy * 0.04; } }
+        }
+      }
+      px = p.x; py = p.y; pt = now;
+      const f = e.pointerType === 'mouse' ? near(p) : null, w = f && workOf(f);
+      if (w){
+        tip.innerHTML = bi(`〈${esc(w.title_ko)}〉`, `<i>${esc(w.title_en || w.title_ko)}</i>`);
+        tip.style.left = p.x + 'px'; tip.style.top = p.y + 'px'; tip.classList.add('on'); cover.style.cursor = 'pointer';
+      } else { tip.classList.remove('on'); cover.style.cursor = ''; }
     });
-    function drag(el, s, p){
-      let sx = 0, sy = 0, ox = 0, oy = 0, lx = 0, moved = false, t0 = 0, id = null;
-      el.addEventListener('pointerdown', e => {
-        if (e.button > 0) return;
-        id = e.pointerId; el.setPointerCapture(id);
-        sx = e.clientX; sy = e.clientY; ox = s.x; oy = s.y; lx = e.clientX; moved = false; t0 = Date.now();
-        el.classList.add('drag'); el.style.zIndex = ++Z; s.scale = 1.05; setT(el, s);
-      });
-      el.addEventListener('pointermove', e => {
-        if (e.pointerId !== id) return;
-        const dx = e.clientX - sx, dy = e.clientY - sy;
-        if (!moved && Math.hypot(dx, dy) > 5) moved = true;
-        if (!moved) return;
-        const R = rect(), w = el.offsetWidth, hh = el.offsetHeight;
-        s.x = Math.min(Math.max(ox + dx, -w * 0.4), R.width - w * 0.6);
-        s.y = Math.min(Math.max(oy + dy, -hh * 0.4), R.height - hh * 0.6);
-        s.rot = s.base + Math.max(-14, Math.min(14, (e.clientX - lx) * 0.8)); lx = e.clientX;
-        setT(el, s);
-        if (!hinted){ hinted = true; hint.classList.add('off'); }
-      });
-      const end = e => {
-        if (e.pointerId !== id) return;
-        id = null; el.classList.remove('drag');
-        s.scale = 1; s.rot = s.base; setT(el, s);
-        if (!moved && Date.now() - t0 < 600){
-          const i = WORKS.findIndex(x => x.title_ko === p.work);
-          if (i >= 0) open('w' + i, 0); else location.hash = '#works';
-        }
-      };
-      el.addEventListener('pointerup', end);
-      el.addEventListener('pointercancel', end);
-      el.addEventListener('keydown', e => {
-        const step = e.shiftKey ? 40 : 12, k = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
-        if (k){ e.preventDefault(); s.x += k[0]; s.y += k[1]; setT(el, s); }
-        else if (e.key === 'Enter' || e.key === ' '){
-          e.preventDefault();
-          const i = WORKS.findIndex(x => x.title_ko === p.work);
-          if (i >= 0) open('w' + i, 0);
-        }
-      });
-    }
+    cover.addEventListener('pointerleave', () => { px = null; tip.classList.remove('on'); });
+    cover.addEventListener('click', e => {
+      const p = local(e), f = near(p);
+      if (f){
+        e.preventDefault();
+        const i = WORKS.indexOf(workOf(f));
+        if (i >= 0) open('w' + i, 0);
+        return;
+      }
+      if (Math.hypot(p.x - C.x, p.y - C.y) < R * 1.1){
+        idle = 0;
+        const left = head.filter(s => s.on).sort(() => Math.random() - 0.5).slice(0, 9);
+        const away = Math.sign(C.x - p.x) || (Math.random() < 0.5 ? -1 : 1);
+        left.forEach(s => release(s, away * (0.8 + Math.random() * 1.6) + Math.cos(s.a), -0.6 - Math.random() * 1.2 + Math.sin(s.a) * 0.6));
+      }
+    });
   }
 
   /* ---------- cover work (optional) ---------- */
   fetch('data/home.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(h => {
-    if (h) setupPieces(h);
+    setupSeeds(h);
     if (!h || !h.image) return;
     const full = url(h.image), small = thumb(h.image);
     const ko = [h.title_ko ? `〈${esc(h.title_ko)}〉` : '', esc(h.year)].filter(Boolean).join(', ');
