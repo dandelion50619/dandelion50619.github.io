@@ -614,8 +614,8 @@ main{padding-top:var(--header-h)}
     // wind from the pointer
     let px = null, py = null, pt = 0;
     const local = e => { const b = cover.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
-    function near(p){
-      let best = null, d = 28;
+    function near(p, d = 28){
+      let best = null;
       for (const f of fly){
         const tx = f.x + Math.cos(f.ang) * f.L, ty = f.y + Math.sin(f.ang) * f.L;
         const dd = Math.min(Math.hypot(p.x - tx, p.y - ty), Math.hypot(p.x - (f.x + tx) / 2, p.y - (f.y + ty) / 2));
@@ -648,7 +648,7 @@ main{padding-top:var(--header-h)}
     });
     cover.addEventListener('pointerleave', () => { px = null; tip.classList.remove('on'); });
     cover.addEventListener('click', e => {
-      const p = local(e), f = near(p);
+      const p = local(e), f = near(p, e.pointerType === 'mouse' ? 30 : 44);
       if (f){
         e.preventDefault();
         const i = WORKS.indexOf(workOf(f));
