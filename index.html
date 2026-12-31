@@ -11,7 +11,7 @@
 <meta property="og:image" content="media/works/t/dry-drowning-7.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   /* Layout: one quiet column system taken from the PDF portfolio.
@@ -22,14 +22,20 @@
   --graphite:#3F2E3A;
   --hairline:#B48FAD;
   --alert:#9B2C2C;
-  --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+  /* the fonts of her portfolio: Hangul in her handwriting face, Latin letters and numbers in a book serif,
+     short English words of the interface in the handwriting face's own script */
+  --font:"Songgeul","Nanum Myeongjo","AppleMyungjo","Noto Serif CJK KR",serif;
+  --script:"SonggeulScript","Nanum Myeongjo","AppleMyungjo",serif;
   --gutter:clamp(16px,4vw,48px);
   --header-h:60px;
   color-scheme:light;
 }
+@font-face{font-family:"Songgeul";src:url(fonts/GriunXHangeul_SongleSongeulHeullim-Rg.ttf) format("truetype");font-display:swap;size-adjust:116%;
+  unicode-range:U+AC00-D7A3,U+1100-11FF,U+3130-318F,U+A960-A97F,U+D7B0-D7FF}
+@font-face{font-family:"SonggeulScript";src:url(fonts/GriunXHangeul_SongleSongeulHeullim-Rg.ttf) format("truetype");font-display:swap;size-adjust:116%}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--wall);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.8;
+body{margin:0;background:var(--wall);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.8;font-synthesis-weight:none;
   word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
 [data-lang="ko"] .en,[data-lang="en"] .ko{display:none!important}
 img{max-width:100%;display:block}
@@ -53,6 +59,7 @@ i{font-style:italic}
 .cover a{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(24px,3vw,46px);line-height:1.25;letter-spacing:-.005em;color:var(--ink)}
 .cover a:hover{color:var(--ink)}
 .cover a span{display:block}
+.cover-title,.brand,.sections,.room>.label,.ex-back,.ex-more summary,.viewer-close{font-family:var(--script)}
 /* with a work on the cover (data/home.json): the work large in the middle, the name under it */
 .cover.has-work a{position:static;transform:none;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,3.5vh,40px);padding:clamp(24px,6vh,64px) var(--gutter)}
 .cover-work{margin:0;min-height:0;display:flex;flex-direction:column;align-items:center}
@@ -61,7 +68,7 @@ i{font-style:italic}
 .cover.has-work .cover-title{font-size:clamp(20px,2.2vw,32px)}
 main{padding-top:var(--header-h)}
 .top .wrap{display:flex;align-items:center;gap:28px;min-height:var(--header-h);font-size:13px}
-.brand{font-weight:500;letter-spacing:.02em}
+.brand{font-weight:500;letter-spacing:.02em;font-size:14px}
 .sections{display:flex;gap:24px;margin-left:auto}
 .sections a{color:var(--graphite)}
 .sections a:hover,.sections a[aria-current="true"]{color:var(--ink)}

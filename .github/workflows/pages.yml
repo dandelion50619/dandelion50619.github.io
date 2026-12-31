@@ -26,7 +26,7 @@ jobs:
         run: |
           pip install --quiet pillow
           mkdir _site
-          cp -r index.html data media _site/
+          cp -r index.html data media fonts _site/
           [ -f CNAME ] && cp CNAME _site/ || true
           python .github/scripts/thumbs.py _site
       - uses: actions/configure-pages@v6
